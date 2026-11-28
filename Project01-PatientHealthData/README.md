@@ -251,4 +251,143 @@ Cholesterol = 138.85687 + 1.29871(Age)
 | Standard error | 0.05481 |
 | t-statistic | 23.69 |
 | Two-sided p-value | 1.07 × 10⁻⁸ |
-| R-squared |
+| R-squared | 0.986 |
+| Adjusted R-squared | 0.9842 |
+| Residual standard error | 2.696 |
+
+### Interpretation
+
+The estimated age coefficient was 1.29871.
+
+This indicates that each additional year of age was associated with an estimated increase of approximately 1.30 mg/dL in cholesterol levels in the simulated dataset.
+
+The R-squared value of 0.986 indicates that approximately 98.6% of the observed variation in cholesterol was explained by age in the fitted sample.
+
+### Hypothesis testing
+
+The two-sided p-value was approximately 1.07 × 10⁻⁸.
+
+Since this value was below 0.05, the null hypothesis was rejected.
+
+There was strong statistical evidence of a nonzero linear association between age and cholesterol in the simulated dataset.
+
+A supplementary directional calculation also produced a one-sided p-value of approximately 5.35 × 10⁻⁹ for the positive-slope hypothesis. The two-sided test remains the primary reported test in this analysis.
+
+# 7. Regression Diagnostics
+
+Regression diagnostics were performed to evaluate the behavior of the residuals and identify potentially influential observations.
+
+Four diagnostic plots were generated:
+
+1. Residuals vs. Fitted.
+2. Normal Q-Q.
+3. Scale-Location.
+4. Residuals vs. Leverage.
+
+Cook's distance was also calculated to identify observations that might have a substantial influence on the regression estimates.
+
+Two observations, P001 and P010, exceeded the screening threshold of 4/n = 0.4.
+
+These observations were investigated further rather than automatically removed.
+
+# 8. Sensitivity Analysis
+
+A sensitivity analysis was performed to investigate whether the two potentially influential observations substantially affected the age and systolic blood pressure regression model.
+
+The original model was compared with a temporary model excluding P001 and P010.
+
+| Measurement | Original model | Sensitivity model |
+|---|---:|---:|
+| Age coefficient | 0.79398 | 0.79061 |
+| R-squared | 0.996814 | 0.995873 |
+| Number of observations | 10 | 8 |
+
+### Interpretation
+
+The regression coefficient changed only slightly, from approximately 0.794 to 0.791.
+
+The R-squared value also decreased slightly, from approximately 99.68% to 99.59%.
+
+These results suggest that the estimated positive association between age and systolic blood pressure was relatively stable under this particular sensitivity analysis.
+
+The original observations were retained because no verified data-entry or measurement errors had been established.
+
+# 9. Discussion
+
+The two regression analyses demonstrated strong positive linear associations between age and the selected clinical measurements.
+
+The first model indicated a positive association between age and systolic blood pressure, while the second model demonstrated a positive association between age and cholesterol.
+
+Both models produced high R-squared values and statistically significant regression coefficients.
+
+The sensitivity analysis also demonstrated that the estimated systolic blood pressure regression coefficient changed very little when two potentially influential observations were temporarily excluded.
+
+These findings demonstrate how regression analysis can be used to investigate relationships between demographic and clinical variables.
+
+Nevertheless, the results must be interpreted cautiously.
+
+The dataset was simulated and contained only 10 observations. Consequently, the high R-squared values may reflect the way the educational dataset was constructed rather than relationships that would necessarily occur in real clinical populations.
+
+Furthermore, regression analysis alone cannot establish causation.
+
+# 10. Limitations
+
+Several limitations should be considered.
+
+**1. Small sample size**
+
+The dataset contained only 10 observations. This limits the reliability and generalizability of population-level conclusions.
+
+**2. Simulated data**
+
+The observations were artificially created for educational purposes and do not represent actual patients.
+
+**3. Limited number of predictors**
+
+The regression models investigated age as the sole predictor. Other potentially relevant variables, such as gender and additional clinical characteristics, were not included.
+
+**4. Potential model assumption issues**
+
+Although diagnostic plots were generated, a sample of 10 observations provides limited information for evaluating regression assumptions reliably.
+
+**5. No causal inference**
+
+The observed associations do not demonstrate that age causes changes in blood pressure or cholesterol.
+
+Future research should use larger, real-world clinical datasets and consider additional explanatory variables.
+
+# 11. Conclusion
+
+This project demonstrated the application of R programming and statistical methods to simulated patient health data.
+
+Descriptive statistics, correlation analysis, simple linear regression, diagnostic procedures, sensitivity analysis, confidence intervals, and hypothesis testing were successfully implemented.
+
+Both regression models demonstrated strong positive linear associations between age and the selected clinical measurements in the simulated dataset.
+
+The project provided practical experience in statistical programming, model interpretation, and scientific reporting.
+
+Overall, this analysis demonstrates the importance of combining statistical computation with appropriate interpretation and critical evaluation when conducting biostatistical research.
+
+# 12. Technical Tools and Reproducibility
+
+The analysis was performed using:
+
+- R version 4.6.1.
+- RStudio.
+- ggplot2.
+- Base R statistical functions.
+
+The project generated the following research outputs:
+
+- R analysis script (`analysis.R`).
+- Simulated patient dataset.
+- Regression visualization (`Age_vs_Systolic_BP.png`).
+- Regression results (`Regression_Results.csv`).
+- Scientific research report.
+
+The R script and dataset should be retained together to allow the analysis to be reproduced.
+
+---
+
+**End of Research Report**
+
