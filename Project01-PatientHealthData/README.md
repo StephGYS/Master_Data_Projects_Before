@@ -1,1 +1,254 @@
+# PATIENT HEALTH DATA ANALYSIS USING R
 
+## Association Between Age, Systolic Blood Pressure, and Cholesterol Levels: A Statistical Analysis Using R
+
+**Field:** Biostatistics  
+**Software:** R 4.6.1 and RStudio  
+**Study design:** Exploratory quantitative analysis using simulated patient data  
+**Sample size:** 10 observations
+
+---
+
+# 1. Abstract
+
+### Background
+Age is an important demographic variable in health research. Understanding its association with clinical measurements such as systolic blood pressure and cholesterol can help researchers investigate patterns in patient health data.
+
+### Objective
+This project investigates the association between patient age and two clinical measurements: systolic blood pressure and cholesterol levels, using descriptive statistics, correlation analysis, and simple linear regression in R.
+
+### Methods
+A simulated dataset containing 10 patient observations was analyzed using R. Descriptive statistics were calculated, and two simple linear regression models were developed. Regression diagnostics, sensitivity analysis, confidence intervals, and hypothesis testing were used to evaluate the statistical findings.
+
+### Results
+The first regression model identified a positive association between age and systolic blood pressure, with a regression coefficient of 0.794 and an R-squared of 0.9968 (p = 2.82 × 10⁻¹¹).
+
+The second regression model identified a positive association between age and cholesterol, with a regression coefficient of 1.299 and an R-squared of 0.986 (p = 1.07 × 10⁻⁸).
+
+### Conclusion
+Both regression models demonstrated strong positive linear associations in the simulated dataset. However, because the dataset contains only 10 simulated observations, these findings cannot be generalized to real patient populations.
+
+**Keywords:** Biostatistics, R programming, linear regression, blood pressure, cholesterol, hypothesis testing, confidence intervals.
+
+---
+
+# 2. Introduction
+
+Statistical analysis plays an important role in medical research and public health. Researchers use statistical methods to investigate relationships between demographic characteristics and clinical measurements.
+
+Age is one of the variables frequently investigated in health research because it may be associated with different physiological characteristics.
+
+This project focuses on two clinical measurements:
+
+- Systolic blood pressure (SBP).
+- Total cholesterol levels.
+
+Using R programming, this study explores the relationship between age and these two measurements through descriptive and inferential statistical methods.
+
+The project also demonstrates how statistical models can be evaluated through regression diagnostics and sensitivity analysis.
+
+# 3. Research Objectives
+
+### 3.1 General objective
+
+To investigate the statistical association between patient age, systolic blood pressure, and cholesterol levels using R.
+
+### 3.2 Specific objectives
+
+1. Explore the structure and characteristics of a simulated patient dataset.
+2. Calculate descriptive statistics for the selected clinical variables.
+3. Investigate the correlation between age and systolic blood pressure.
+4. Develop a linear regression model to estimate the relationship between age and systolic blood pressure.
+5. Investigate the association between age and cholesterol levels.
+6. Evaluate regression model performance and assumptions.
+7. Conduct hypothesis testing and calculate confidence intervals.
+8. Interpret and communicate the statistical findings.
+
+# 4. Research Questions and Hypotheses
+
+This project investigates two primary research questions.
+
+### Research Question 1
+
+Is patient age statistically associated with systolic blood pressure?
+
+The hypotheses are:
+
+- H₀: β₁ = 0. The population linear regression slope is zero.
+- H₁: β₁ ≠ 0. The population linear regression slope is nonzero.
+
+### Research Question 2
+
+Is patient age statistically associated with cholesterol levels?
+
+The hypotheses are:
+
+- H₀: β₁ = 0. The population linear regression slope is zero.
+- H₁: β₁ ≠ 0. The population linear regression slope is nonzero.
+
+For both primary analyses, the significance level is:
+
+α = 0.05.
+
+# 5. Dataset and Methodology
+
+### 5.1 Dataset description
+
+The dataset was created for educational and statistical learning purposes.
+
+It contains 10 simulated patient observations and six variables.
+
+| Variable | Description | Type |
+|---|---|---|
+| patient_id | Unique patient identifier | Categorical |
+| age | Patient age in years | Numerical |
+| gender | Patient gender category | Categorical |
+| systolic_bp | Systolic blood pressure (mmHg) | Numerical |
+| diastolic_bp | Diastolic blood pressure (mmHg) | Numerical |
+| cholesterol | Total cholesterol (mg/dL) | Numerical |
+
+The dataset does not contain real patient medical records.
+
+### 5.2 Statistical methodology
+
+The following methods were used:
+
+**Descriptive statistics**
+- Mean
+- Median
+- Minimum
+- Maximum
+- Standard deviation
+
+**Correlation analysis**
+
+Pearson correlation was used to investigate the linear association between age and systolic blood pressure.
+
+**Linear regression**
+
+Two simple linear regression models were developed:
+
+Model 1:
+
+Systolic BP = β₀ + β₁(Age) + ε
+
+Model 2:
+
+Cholesterol = β₀ + β₁(Age) + ε
+
+**Regression evaluation**
+
+The following measures were examined:
+- Regression coefficients
+- Standard errors
+- t-statistics
+- p-values
+- R-squared
+- Adjusted R-squared
+- Residual standard error
+
+**Additional statistical procedures**
+- Regression diagnostic plots
+- Cook's distance
+- Sensitivity analysis
+- 95% confidence intervals
+- Hypothesis testing
+
+# 6. Results
+
+## 6.1 Descriptive statistics
+
+The initial analysis examined the distribution of patient age and clinical measurements.
+
+The observed age range was 25 to 75 years.
+
+The mean age was 51.7 years, while the median age was 52.5 years.
+
+The standard deviation of age was approximately 16.4 years.
+
+The average blood pressure measurements were:
+
+- Mean systolic blood pressure: 135.5 mmHg.
+- Mean diastolic blood pressure: 85.1 mmHg.
+
+These statistics provide an initial description of the simulated dataset.
+
+## 6.2 Correlation analysis
+
+Pearson correlation was used to investigate the relationship between age and systolic blood pressure.
+
+The calculated correlation coefficient was:
+
+r = 0.9984057
+
+This indicates a very strong positive linear correlation in the simulated sample.
+
+The result suggests that older observations tend to have higher systolic blood pressure measurements.
+
+However, correlation alone does not establish causation.
+
+## 6.3 Regression Analysis 1: Age and Systolic Blood Pressure
+
+The first linear regression model was:
+
+Systolic BP = β₀ + β₁(Age) + ε
+
+The estimated regression equation was:
+
+Systolic BP = 94.45147 + 0.79398(Age)
+
+### Regression results
+
+| Measurement | Result |
+|---|---:|
+| Intercept | 94.45147 |
+| Age coefficient | 0.79398 |
+| Standard error | 0.01587 |
+| t-statistic | 50.03 |
+| p-value | 2.82 × 10⁻¹¹ |
+| R-squared | 0.996814 |
+| Adjusted R-squared | 0.9964 |
+| Residual standard error | 0.7807 |
+
+### Interpretation
+
+The estimated age coefficient was 0.79398.
+
+This indicates that each additional year of age was associated with an estimated increase of approximately 0.794 mmHg in systolic blood pressure in the simulated dataset.
+
+The R-squared value of 0.996814 indicates that approximately 99.68% of the observed variation in systolic blood pressure was explained by age in this fitted sample.
+
+### Confidence interval
+
+The 95% confidence interval for the age coefficient was:
+
+0.7573791 to 0.8305718.
+
+The interval excludes zero, consistent with the statistically significant regression result.
+
+### Hypothesis testing
+
+The p-value was smaller than the significance level of 0.05.
+
+Therefore, the null hypothesis was rejected.
+
+There was strong statistical evidence of a nonzero linear association between age and systolic blood pressure in the simulated dataset.
+
+## 6.4 Regression Analysis 2: Age and Cholesterol
+
+The second linear regression model investigated the association between age and cholesterol.
+
+The estimated regression equation was:
+
+Cholesterol = 138.85687 + 1.29871(Age)
+
+### Regression results
+
+| Measurement | Result |
+|---|---:|
+| Intercept | 138.85687 |
+| Age coefficient | 1.29871 |
+| Standard error | 0.05481 |
+| t-statistic | 23.69 |
+| Two-sided p-value | 1.07 × 10⁻⁸ |
+| R-squared |
